@@ -168,7 +168,7 @@ function setEmailValid() {
 }
 
 // ================= EMAIL INPUT EVENTS =================
-let debounceTimer; // Add this near lastEmailChecked
+let debounceTimer;
 
 emailInput.addEventListener("input", () => {
   const emailVal = emailInput.value.trim();
@@ -219,7 +219,7 @@ emailInput.addEventListener("input", () => {
       document.querySelector("#loadingicon").classList.add("hidden");
 
     });
-  }, 1000); // wait 2 seconds
+  }, 1000); // wait 1 second
 });
 
 // ================= CHECK MANUAL EMAIL =================
