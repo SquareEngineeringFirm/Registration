@@ -23,6 +23,10 @@ secondbutton.insertAdjacentElement("afterend", fmlError);
 
 let emailAvailable = false;
 
+let firstnameAvailable = false;
+let midnameAvailable = false;
+let lastnameAvailable = false;
+
 // ================= EMAIL SUGGESTION FUNCTION =================
 function generateEmailSuggestions() {
   if (!firstName.value || !lastName.value) return;
@@ -127,9 +131,11 @@ function validateEmailFormat() {
   if (/\d/.test(username)) {
     // setEmailInvalid("Numbers are not allowed");
     document.querySelector("#rule4").style.color = "red"
+    emailAvailable = false;
     return false;
   }else{
     document.querySelector("#rule4").style.color = "green"
+    emailAvailable = true;
   }
 
   if (!/^[a-zA-Z.-]+$/.test(username)) {
@@ -152,6 +158,47 @@ function validateEmailFormat() {
   return true;
 }
 
+function ValidateName(){
+  const firstname = firstName.value.trim();
+  const midname = middleName.value.trim();
+  const lastname = lastName.value.trim();
+
+  if (!/^[a-zA-Z.-]+$/.test(firstname)) {
+    // setEmailInvalid("Only lowercase letters, dot (.) and dash (-) allowed");
+    firstnameAvailable = false;
+    document.querySelector("#firstName").style.border = "1px solid red"
+    document.querySelector("#rule4").style.color = "red"
+    return false;
+  }else{
+    document.querySelector("#firstName").style.border = "none"
+    document.querySelector("#rule4").style.color = "green"
+    firstnameAvailable = true;
+  }
+
+  if (!/^[a-zA-Z.-]+$/.test(midname)) {
+    // setEmailInvalid("Only lowercase letters, dot (.) and dash (-) allowed");
+    midnameAvailable = false;
+    document.querySelector("#middleName").style.border = "1px solid red"
+    document.querySelector("#rule4").style.color = "red"
+    return false;
+  }else{
+    document.querySelector("#middleName").style.border = "none"
+    document.querySelector("#rule4").style.color = "green"
+    midnameAvailable = true;
+  }
+
+  if (!/^[a-zA-Z.-]+$/.test(lastname)) {
+    // setEmailInvalid("Only lowercase letters, dot (.) and dash (-) allowed");
+    lastnameAvailable = false;
+    document.querySelector("#lastName").style.border = "1px solid red"
+    document.querySelector("#rule4").style.color = "red"
+    return false;
+  }else{
+    document.querySelector("#lastName").style.border = "none"
+    document.querySelector("#rule4").style.color = "green"
+    lastnameAvailable = true;
+  }
+}
 // ================= EMAIL VALID / INVALID UI =================
 function setEmailInvalid(message) {
   emailError.textContent = message;
@@ -248,6 +295,16 @@ function checkEmailAndSetError(email) {
     });
 }
 
+// ================= NAME INPUT EVENTS =================
+[firstName, middleName, lastName].forEach(input => {
+  input.addEventListener("input", () => {
+    generateEmailSuggestions();
+    ValidateName();
+    validateEmailFormat();
+    validateForm();
+  });
+});
+
 // ================= FORM VALIDATION =================
 function validateForm() {
   const first = firstName.value.trim();
@@ -255,15 +312,9 @@ function validateForm() {
   const last = lastName.value.trim();
 
   // submit only enabled if names filled AND email is valid & available
-  submitBtn.disabled = !(first && middle && last && emailAvailable);
+  submitBtn.disabled = !(first && middle && last && emailAvailable && firstnameAvailable && midnameAvailable && lastnameAvailable);
 }
 
-// ================= NAME INPUT EVENTS =================
-[firstName, middleName, lastName].forEach(input => {
-  input.addEventListener("input", () => {
-    generateEmailSuggestions();
-  });
-});
 
 // ================= FORM SUBMIT =================
 document.getElementById("onboardingForm")
