@@ -106,7 +106,8 @@ function validateEmailFormat() {
   const last = lastName.value.trim();
 
   if (!first || !last) {
-    setEmailInvalid("First and last name required");
+    // setEmailInvalid("First and last name required");
+    emailAvailable = false;
     return false;
   }
 
@@ -167,11 +168,11 @@ function ValidateName(){
     // setEmailInvalid("Only lowercase letters, dot (.) and dash (-) allowed");
     firstnameAvailable = false;
     document.querySelector("#firstName").style.border = "1px solid red"
-    document.querySelector("#rule4").style.color = "red"
+    document.querySelector("#rule5").style.color = "red"
     return false;
   }else{
-    document.querySelector("#firstName").style.border = "none"
-    document.querySelector("#rule4").style.color = "green"
+    document.querySelector("#firstName").style.border = "1px solid #ccc"
+    document.querySelector("#rule5").style.color = "green"
     firstnameAvailable = true;
   }
 
@@ -179,11 +180,11 @@ function ValidateName(){
     // setEmailInvalid("Only lowercase letters, dot (.) and dash (-) allowed");
     midnameAvailable = false;
     document.querySelector("#middleName").style.border = "1px solid red"
-    document.querySelector("#rule4").style.color = "red"
+    document.querySelector("#rule5").style.color = "red"
     return false;
   }else{
-    document.querySelector("#middleName").style.border = "none"
-    document.querySelector("#rule4").style.color = "green"
+    document.querySelector("#middleName").style.border = "1px solid #ccc"
+    document.querySelector("#rule5").style.color = "green"
     midnameAvailable = true;
   }
 
@@ -191,11 +192,11 @@ function ValidateName(){
     // setEmailInvalid("Only lowercase letters, dot (.) and dash (-) allowed");
     lastnameAvailable = false;
     document.querySelector("#lastName").style.border = "1px solid red"
-    document.querySelector("#rule4").style.color = "red"
+    document.querySelector("#rule5").style.color = "red"
     return false;
   }else{
-    document.querySelector("#lastName").style.border = "none"
-    document.querySelector("#rule4").style.color = "green"
+    document.querySelector("#lastName").style.border = "1px solid #ccc"
+    document.querySelector("#rule5").style.color = "green"
     lastnameAvailable = true;
   }
 }
